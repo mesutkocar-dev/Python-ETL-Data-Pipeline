@@ -1,24 +1,18 @@
 # Python-ETL-Data-Pipeline
 Ham sipariş verilerini işleyen; veri temizleme (data cleaning), standardizasyon ve özellik mühendisliği (feature engineering) adımlarını içeren uçtan uca Python veri işleme hattı.
-# 🚀 Python ile Veri İşleme Hattı (ETL Pipeline)
+01_raw_data_generator.py (Veri Üretimi): - Analiz için gerekli olan ham sipariş verilerini (raw_orders.txt) programatik olarak oluşturur.
 
-Bu proje, gerçek dünya senaryolarında karşımıza çıkan "kirli" verilerin nasıl temizleneceğini ve analiz için nasıl anlamlı hale getirileceğini gösteren 4 aşamalı bir veri işleme hattıdır.
+02_data_quality_control.py (Kalite Kontrol): - Veri setindeki eksik değerleri (null), tip hatalarını (sayısal olması gereken yerdeki metinler) ve kategori uyumsuzluklarını tespit eder.
 
-### 🛠 Proje Aşamaları
+03_data_cleaning_handler.py (Veri Temizleme): - Eksik müşteri bilgilerini "Bilinmiyor" olarak günceller.
 
-1. **Veri Oluşturma (`kod1`):** Simüle edilmiş ham veri seti (`raw_orders.txt`) oluşturulması.
-2. **Veri Kalite Kontrolü (`kod2`):** Eksik verilerin, tip hatalarının ve standart dışı kategorilerin tespit edilmesi.
-3. **Veri Temizleme (`kod3`):** - Eksik müşteri isimlerinin "Bilinmiyor" olarak atanması.
-   - Sayısal olmayan tutarların normalize edilmesi.
-   - Kategorilerin (Giyim, Elektronik vb.) standart formata getirilmesi.
-4. **Özellik Mühendisliği - Feature Engineering (`kod4`):**
-   - Tutar bazlı sipariş boyutlandırma (Büyük/Orta/Küçük).
-   - Hata durumlarının binary (0/1) formatına dönüştürülmesi.
+Hatalı tutarları "0" değerine normalize eder.
 
-### 💻 Teknik Yetkinlikler
-- **Dosya Yönetimi:** Python ile `.txt` okuma ve yazma işlemleri.
-- **Veri Manipülasyonu:** String metodları, tip dönüşümleri ve liste yönetimi.
-- **Mantıksal Akış:** Hata yönetimi ve koşullu veri işleme.
+Kategorileri büyük/küçük harf standardına getirir.
+
+04_feature_engineering.py (Özellik Mühendisliği): - Sipariş Boyutlandırma: Sipariş tutarına göre "Büyük", "Orta" veya "Küçük" etiketlerini atar.
+
+Hata Flagleme: "Status" sütunundaki hata durumlarını makine öğrenmesine hazır hale getirmek için binary (0/1) formatına dönüştürür.
 
 ---
 *Bu çalışma, Büyük Veri Analizi eğitim sürecimin bir parçası olarak veri ön işleme yetkinliklerimi geliştirmek amacıyla kurgulanmıştır.*
